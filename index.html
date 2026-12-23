@@ -23,8 +23,12 @@
         var decoded = l.search.slice(1).split('&').map(function(s) { 
           return s.replace(/~and~/g, '&')
         }).join('?');
+        var basePath = l.pathname.replace(/\/+$/, '');
+        if (basePath && (decoded === basePath || decoded.indexOf(basePath + '/') === 0 || decoded.indexOf(basePath + '?') === 0)) {
+          decoded = decoded.slice(basePath.length) || '/';
+        }
         window.history.replaceState(null, null,
-            l.pathname.slice(0, -1) + decoded + l.hash
+            basePath + decoded + l.hash
         );
       }
     }(window.location))

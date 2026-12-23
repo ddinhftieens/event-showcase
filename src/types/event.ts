@@ -23,4 +23,5 @@ export interface EventConfig {
   favicon?: string;       // Đường dẫn favicon riêng cho sự kiện
   theme: EventTheme;      // Bộ màu sắc
   songs: SongItem[];      // Danh sách bài hát MP3
+  effect?: 'snow';        // Hiệu ứng nền tùy chọn
 }

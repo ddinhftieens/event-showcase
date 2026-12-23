@@ -9,10 +9,16 @@
       var pathSegmentsToKeep = 1; // 1 for repo sub-path: /event-showcase/
 
       var l = window.location;
+      var segments = l.pathname.split('/').filter(Boolean);
+      var baseSegment = segments.slice(0, pathSegmentsToKeep).join('/');
+      var restSegments = segments.slice(pathSegmentsToKeep);
+      while (baseSegment && restSegments.length > 0 && restSegments[0] === baseSegment) {
+        restSegments.shift();
+      }
+      var restPath = restSegments.join('/').replace(/&/g, '~and~');
       l.replace(
         l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
-        l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +
-        l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
+        (baseSegment ? '/' + baseSegment : '') + '/?/' + restPath +
         (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
         l.hash
       );

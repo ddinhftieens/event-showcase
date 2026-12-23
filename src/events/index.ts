@@ -1,8 +1,10 @@
 import { trungThuEvent } from './trung-thu/config';
+import { noelEvent } from './noel/config';
 import type { EventConfig } from '../types/event';
 
 export const ALL_EVENTS: EventConfig[] = [
   trungThuEvent,
+  noelEvent,
 ];
 
 export function getEventById(id: string): EventConfig | undefined {

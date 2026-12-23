@@ -4,6 +4,7 @@ import type { EventConfig } from './types/event';
 import { resolveAssetUrl } from './utils/path';
 import { HeroPoster } from './components/HeroPoster';
 import { FloatingActions } from './components/FloatingActions';
+import { Snowfall } from './components/Snowfall';
 
 // Helper to resolve event from current URL (path, search param, or hash)
 function getEventFromLocation(): EventConfig {
@@ -36,6 +37,21 @@ function getEventFromLocation(): EventConfig {
 
 export default function App() {
   const [currentEvent, setCurrentEvent] = useState<EventConfig>(getEventFromLocation);
+
+  // Normalize duplicate base path segments (e.g. /event-showcase/event-showcase -> /event-showcase/)
+  useEffect(() => {
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+    if (!base) return;
+    const { pathname, search, hash } = window.location;
+    const doubledPrefix = `${base}${base}`;
+    if (pathname === doubledPrefix || pathname.startsWith(`${doubledPrefix}/`)) {
+      let normalized = pathname;
+      while (normalized === doubledPrefix || normalized.startsWith(`${doubledPrefix}/`)) {
+        normalized = normalized.slice(base.length);
+      }
+      window.history.replaceState(null, '', `${normalized}${search}${hash}`);
+    }
+  }, []);
 
   // Sync document title and favicon
   useEffect(() => {
@@ -88,6 +104,7 @@ export default function App() {
       }
     >
       <HeroPoster event={currentEvent} />
+      {currentEvent.effect === 'snow' && <Snowfall />}
       <FloatingActions event={currentEvent} />
     </div>
   );
